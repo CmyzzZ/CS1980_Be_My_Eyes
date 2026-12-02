@@ -1,0 +1,51 @@
+# JEPA pretraining on UT-HAR, RTX 4070 Laptop (8 GB).
+#
+# batch_size 128 with the base encoder peaks around 3 GB in bf16, leaving room
+# for the desktop's ~2 GB. Raise it if nvidia-smi shows headroom.
+#
+# 3977 samples is small for self-supervised pretraining -- I-JEPA used 1.28M
+# images -- so epochs are set high to compensate for the few steps per epoch.
+# Watch target_std / cos_to_mean in metrics.csv, not just the loss.
+run:
+  name: uthar_jepa_base
+  seed: 0
+  device: auto
+  out_dir: runs
+
+data:
+  dataset: ut_har
+  root: null
+  normalize: zscore
+  antenna_layout: flat
+
+mask:
+  n_target_blocks: 4
+  target_scale: [0.10, 0.20]
+  target_aspect: [0.75, 1.5]
+  context_scale: [0.85, 1.0]
+  context_aspect: [1.0, 1.0]
+  min_visible_cells: 16
+
+model:
+  encoder: base
+  pred_dim: 128
+  pred_depth: 3
+  pred_heads: 4
+  ema_base: 0.996
+  ema_final: 1.0
+  loss: smooth_l1
+  normalize_targets: true
+
+train:
+  epochs: 300
+  batch_size: 128
+  num_workers: 0
+  lr: 1.5e-3
+  min_lr: 1.0e-6
+  warmup_epochs: 20
+  weight_decay: 0.05
+  amp: bf16
+  grad_clip: 1.0
+  log_every: 50
+  ckpt_every: 50
+  limit_batches: null

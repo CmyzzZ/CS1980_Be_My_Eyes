@@ -1,0 +1,10 @@
+timestamp,run_name,dataset,protocol,encoder,encoder_source,checkpoint,label_fraction,n_train,seed,epochs,total_steps,lr,best_epoch,val_acc,test_acc,test_macro_f1,test_balanced_acc,train_time_s,params_M,device
+2026-10-28T20:34:56+00:00,F_win8,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,44,97.38,94.8,92.46,92.3,449.4,2.646,cuda
+2026-10-28T20:36:27+00:00,E_raw,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,26,99.8,99.0,98.39,98.27,476.6,2.759,cuda
+2026-10-28T20:41:45+00:00,G_win16,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,36,95.16,94.6,91.5,91.89,402.1,2.646,cuda
+2026-10-28T20:45:32+00:00,E_raw,ut_har,scratch,base,random_init,,1.0,3977,1,50,1600,0.001,28,99.8,99.2,98.66,98.61,537.4,2.759,cuda
+2026-10-28T20:49:47+00:00,C_win32,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,36,92.54,91.0,85.83,85.44,475.1,2.646,cuda
+2026-10-28T20:51:25+00:00,E_raw,ut_har,scratch,base,random_init,,1.0,3977,2,50,1600,0.001,29,99.8,99.0,98.11,98.15,345.2,2.759,cuda
+2026-10-28T20:55:00+00:00,D_win64,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,38,92.74,89.6,84.58,85.26,306.4,2.646,cuda
+2026-10-28T21:02:48+00:00,H_multi,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,43,93.95,92.6,88.98,88.61,463.1,2.707,cuda
+2026-10-28T21:10:36+00:00,B_multi2,ut_har,scratch,base,random_init,,1.0,3977,0,50,1600,0.001,33,91.94,91.8,87.95,87.76,463.4,2.707,cuda

@@ -1,0 +1,386 @@
+repo   : E:\CS1980\code
+python : C:\Users\cmy20\miniconda\python.exe
+pretrain : 123/150 epochs   checkpoint: True
+sweep    : 0/15 runs
+study    : 0/45 runs
+
+########## PRETRAIN 150 epochs (had 123)  2026-11-04 23:19:19
+  $ scripts/run_pretrain.py --config configs/xrf55_base.yaml
+run dir        : E:\CS1980\code\runs\xrf55_jepa_base
+device         : cuda
+dataset        : xrf55  7260 unlabeled samples
+input / grid   : (9, 1000, 30) -> 16x15 = 240 cells
+objective      : jepa
+encoder        : base  2.769M trainable
+predictor      : 0.661M
+amp            : bf16
+schedule       : 150 epochs x 56 steps = 8400
+
+  ep   1/150  step     50/8400  loss 0.2780  tgt_std 0.711  cos 0.631  lr 1.34e-04  m 0.9960
+epoch   1/150  loss 0.3316  tgt_std 0.718  cos 0.621  21.1s  339 samp/s
+  ep   2/150  step    100/8400  loss 0.2200  tgt_std 0.714  cos 0.622  lr 2.68e-04  m 0.9960
+epoch   2/150  loss 0.2342  tgt_std 0.706  cos 0.633  9.3s  769 samp/s
+  ep   3/150  step    150/8400  loss 0.1607  tgt_std 0.709  cos 0.606  lr 4.02e-04  m 0.9961
+epoch   3/150  loss 0.1724  tgt_std 0.707  cos 0.614  9.0s  792 samp/s
+  ep   4/150  step    200/8400  loss 0.1266  tgt_std 0.724  cos 0.578  lr 5.36e-04  m 0.9961
+epoch   4/150  loss 0.1280  tgt_std 0.729  cos 0.568  9.1s  787 samp/s
+  ep   5/150  step    250/8400  loss 0.0969  tgt_std 0.760  cos 0.522  lr 6.70e-04  m 0.9961
+epoch   5/150  loss 0.0996  tgt_std 0.761  cos 0.521  9.1s  791 samp/s
+  ep   6/150  step    300/8400  loss 0.0898  tgt_std 0.778  cos 0.497  lr 8.04e-04  m 0.9961
+epoch   6/150  loss 0.0826  tgt_std 0.785  cos 0.488  9.1s  786 samp/s
+  ep   7/150  step    350/8400  loss 0.0708  tgt_std 0.803  cos 0.462  lr 9.38e-04  m 0.9962
+epoch   7/150  loss 0.0680  tgt_std 0.798  cos 0.471  9.1s  790 samp/s
+  ep   8/150  step    400/8400  loss 0.0596  tgt_std 0.797  cos 0.479  lr 1.07e-03  m 0.9962
+epoch   8/150  loss 0.0604  tgt_std 0.805  cos 0.465  9.0s  795 samp/s
+  ep   9/150  step    450/8400  loss 0.0593  tgt_std 0.820  cos 0.448  lr 1.21e-03  m 0.9962
+  ep   9/150  step    500/8400  loss 0.0576  tgt_std 0.813  cos 0.463  lr 1.34e-03  m 0.9962
+epoch   9/150  loss 0.0566  tgt_std 0.809  cos 0.465  9.0s  794 samp/s
+  ep  10/150  step    550/8400  loss 0.0523  tgt_std 0.802  cos 0.480  lr 1.47e-03  m 0.9963
+epoch  10/150  loss 0.0532  tgt_std 0.811  cos 0.467  8.8s  810 samp/s
+  ep  11/150  step    600/8400  loss 0.0487  tgt_std 0.808  cos 0.478  lr 1.50e-03  m 0.9963
+epoch  11/150  loss 0.0503  tgt_std 0.812  cos 0.471  8.8s  811 samp/s
+  ep  12/150  step    650/8400  loss 0.0468  tgt_std 0.807  cos 0.483  lr 1.50e-03  m 0.9963
+epoch  12/150  loss 0.0497  tgt_std 0.812  cos 0.475  8.9s  805 samp/s
+  ep  13/150  step    700/8400  loss 0.0477  tgt_std 0.808  cos 0.481  lr 1.50e-03  m 0.9963
+epoch  13/150  loss 0.0470  tgt_std 0.812  cos 0.478  8.8s  813 samp/s
+  ep  14/150  step    750/8400  loss 0.0488  tgt_std 0.818  cos 0.468  lr 1.50e-03  m 0.9964
+epoch  14/150  loss 0.0470  tgt_std 0.813  cos 0.480  8.9s  810 samp/s
+  ep  15/150  step    800/8400  loss 0.0465  tgt_std 0.811  cos 0.483  lr 1.50e-03  m 0.9964
+epoch  15/150  loss 0.0446  tgt_std 0.812  cos 0.485  8.8s  811 samp/s
+  ep  16/150  step    850/8400  loss 0.0507  tgt_std 0.813  cos 0.485  lr 1.49e-03  m 0.9964
+epoch  16/150  loss 0.0443  tgt_std 0.811  cos 0.490  9.0s  795 samp/s
+  ep  17/150  step    900/8400  loss 0.0438  tgt_std 0.813  cos 0.488  lr 1.49e-03  m 0.9964
+  ep  17/150  step    950/8400  loss 0.0489  tgt_std 0.808  cos 0.498  lr 1.49e-03  m 0.9965
+epoch  17/150  loss 0.0439  tgt_std 0.810  cos 0.494  8.9s  805 samp/s
+  ep  18/150  step   1000/8400  loss 0.0396  tgt_std 0.812  cos 0.492  lr 1.49e-03  m 0.9965
+epoch  18/150  loss 0.0437  tgt_std 0.809  cos 0.496  9.0s  797 samp/s
+  ep  19/150  step   1050/8400  loss 0.0446  tgt_std 0.804  cos 0.502  lr 1.49e-03  m 0.9965
+epoch  19/150  loss 0.0436  tgt_std 0.810  cos 0.498  9.2s  779 samp/s
+  ep  20/150  step   1100/8400  loss 0.0456  tgt_std 0.806  cos 0.504  lr 1.48e-03  m 0.9965
+epoch  20/150  loss 0.0422  tgt_std 0.809  cos 0.499  9.2s  780 samp/s
+  ep  21/150  step   1150/8400  loss 0.0409  tgt_std 0.806  cos 0.504  lr 1.48e-03  m 0.9965
+epoch  21/150  loss 0.0422  tgt_std 0.810  cos 0.501  9.0s  798 samp/s
+  ep  22/150  step   1200/8400  loss 0.0419  tgt_std 0.818  cos 0.491  lr 1.48e-03  m 0.9966
+epoch  22/150  loss 0.0424  tgt_std 0.811  cos 0.500  9.0s  799 samp/s
+  ep  23/150  step   1250/8400  loss 0.0500  tgt_std 0.808  cos 0.505  lr 1.47e-03  m 0.9966
+epoch  23/150  loss 0.0425  tgt_std 0.812  cos 0.500  8.9s  802 samp/s
+  ep  24/150  step   1300/8400  loss 0.0467  tgt_std 0.807  cos 0.506  lr 1.47e-03  m 0.9966
+epoch  24/150  loss 0.0423  tgt_std 0.813  cos 0.499  9.0s  795 samp/s
+  ep  25/150  step   1350/8400  loss 0.0418  tgt_std 0.806  cos 0.508  lr 1.46e-03  m 0.9966
+  ep  25/150  step   1400/8400  loss 0.0425  tgt_std 0.812  cos 0.501  lr 1.46e-03  m 0.9967
+epoch  25/150  loss 0.0422  tgt_std 0.814  cos 0.499  9.1s  784 samp/s
+  ep  26/150  step   1450/8400  loss 0.0406  tgt_std 0.818  cos 0.496  lr 1.45e-03  m 0.9967
+epoch  26/150  loss 0.0419  tgt_std 0.814  cos 0.499  9.1s  789 samp/s
+  ep  27/150  step   1500/8400  loss 0.0427  tgt_std 0.811  cos 0.504  lr 1.45e-03  m 0.9967
+epoch  27/150  loss 0.0425  tgt_std 0.815  cos 0.499  9.2s  782 samp/s
+  ep  28/150  step   1550/8400  loss 0.0395  tgt_std 0.809  cos 0.507  lr 1.44e-03  m 0.9967
+epoch  28/150  loss 0.0417  tgt_std 0.814  cos 0.500  8.9s  802 samp/s
+  ep  29/150  step   1600/8400  loss 0.0453  tgt_std 0.818  cos 0.495  lr 1.44e-03  m 0.9968
+epoch  29/150  loss 0.0423  tgt_std 0.815  cos 0.499  9.0s  799 samp/s
+  ep  30/150  step   1650/8400  loss 0.0490  tgt_std 0.814  cos 0.502  lr 1.43e-03  m 0.9968
+epoch  30/150  loss 0.0430  tgt_std 0.816  cos 0.498  9.0s  793 samp/s
+  ep  31/150  step   1700/8400  loss 0.0459  tgt_std 0.820  cos 0.491  lr 1.42e-03  m 0.9968
+epoch  31/150  loss 0.0430  tgt_std 0.816  cos 0.498  8.9s  804 samp/s
+  ep  32/150  step   1750/8400  loss 0.0469  tgt_std 0.813  cos 0.506  lr 1.42e-03  m 0.9968
+epoch  32/150  loss 0.0435  tgt_std 0.816  cos 0.498  9.1s  791 samp/s
+  ep  33/150  step   1800/8400  loss 0.0426  tgt_std 0.815  cos 0.501  lr 1.41e-03  m 0.9969
+epoch  33/150  loss 0.0437  tgt_std 0.817  cos 0.497  9.3s  770 samp/s
+  ep  34/150  step   1850/8400  loss 0.0409  tgt_std 0.825  cos 0.487  lr 1.40e-03  m 0.9969
+  ep  34/150  step   1900/8400  loss 0.0415  tgt_std 0.812  cos 0.507  lr 1.39e-03  m 0.9969
+epoch  34/150  loss 0.0436  tgt_std 0.817  cos 0.497  9.0s  796 samp/s
+  ep  35/150  step   1950/8400  loss 0.0422  tgt_std 0.817  cos 0.496  lr 1.39e-03  m 0.9969
+epoch  35/150  loss 0.0437  tgt_std 0.817  cos 0.497  9.0s  795 samp/s
+  ep  36/150  step   2000/8400  loss 0.0455  tgt_std 0.807  cos 0.514  lr 1.38e-03  m 0.9970
+epoch  36/150  loss 0.0438  tgt_std 0.817  cos 0.497  9.1s  787 samp/s
+  ep  37/150  step   2050/8400  loss 0.0450  tgt_std 0.814  cos 0.500  lr 1.37e-03  m 0.9970
+epoch  37/150  loss 0.0442  tgt_std 0.817  cos 0.498  9.0s  793 samp/s
+  ep  38/150  step   2100/8400  loss 0.0409  tgt_std 0.809  cos 0.509  lr 1.36e-03  m 0.9970
+epoch  38/150  loss 0.0452  tgt_std 0.817  cos 0.497  9.0s  792 samp/s
+  ep  39/150  step   2150/8400  loss 0.0446  tgt_std 0.822  cos 0.489  lr 1.35e-03  m 0.9970
+epoch  39/150  loss 0.0449  tgt_std 0.818  cos 0.496  9.2s  783 samp/s
+  ep  40/150  step   2200/8400  loss 0.0467  tgt_std 0.825  cos 0.487  lr 1.34e-03  m 0.9970
+epoch  40/150  loss 0.0443  tgt_std 0.817  cos 0.496  9.1s  790 samp/s
+  ep  41/150  step   2250/8400  loss 0.0462  tgt_std 0.818  cos 0.497  lr 1.33e-03  m 0.9971
+epoch  41/150  loss 0.0443  tgt_std 0.817  cos 0.497  9.2s  780 samp/s
+  ep  42/150  step   2300/8400  loss 0.0415  tgt_std 0.821  cos 0.491  lr 1.33e-03  m 0.9971
+  ep  42/150  step   2350/8400  loss 0.0428  tgt_std 0.822  cos 0.491  lr 1.32e-03  m 0.9971
+epoch  42/150  loss 0.0446  tgt_std 0.817  cos 0.497  9.1s  789 samp/s
+  ep  43/150  step   2400/8400  loss 0.0450  tgt_std 0.821  cos 0.491  lr 1.31e-03  m 0.9971
+epoch  43/150  loss 0.0460  tgt_std 0.818  cos 0.496  9.1s  790 samp/s
+  ep  44/150  step   2450/8400  loss 0.0450  tgt_std 0.819  cos 0.496  lr 1.30e-03  m 0.9972
+epoch  44/150  loss 0.0465  tgt_std 0.817  cos 0.496  9.1s  789 samp/s
+  ep  45/150  step   2500/8400  loss 0.0394  tgt_std 0.819  cos 0.493  lr 1.28e-03  m 0.9972
+epoch  45/150  loss 0.0455  tgt_std 0.818  cos 0.496  9.2s  779 samp/s
+  ep  46/150  step   2550/8400  loss 0.0456  tgt_std 0.823  cos 0.489  lr 1.27e-03  m 0.9972
+epoch  46/150  loss 0.0466  tgt_std 0.818  cos 0.496  9.2s  783 samp/s
+  ep  47/150  step   2600/8400  loss 0.0499  tgt_std 0.818  cos 0.495  lr 1.26e-03  m 0.9972
+epoch  47/150  loss 0.0462  tgt_std 0.819  cos 0.495  9.1s  788 samp/s
+  ep  48/150  step   2650/8400  loss 0.0496  tgt_std 0.822  cos 0.490  lr 1.25e-03  m 0.9973
+epoch  48/150  loss 0.0477  tgt_std 0.819  cos 0.495  9.2s  780 samp/s
+  ep  49/150  step   2700/8400  loss 0.0452  tgt_std 0.805  cos 0.514  lr 1.24e-03  m 0.9973
+epoch  49/150  loss 0.0471  tgt_std 0.819  cos 0.494  9.0s  792 samp/s
+  ep  50/150  step   2750/8400  loss 0.0463  tgt_std 0.825  cos 0.488  lr 1.23e-03  m 0.9973
+  ep  50/150  step   2800/8400  loss 0.0448  tgt_std 0.830  cos 0.475  lr 1.22e-03  m 0.9973
+epoch  50/150  loss 0.0475  tgt_std 0.820  cos 0.492  9.1s  786 samp/s
+  ep  51/150  step   2850/8400  loss 0.0502  tgt_std 0.818  cos 0.495  lr 1.21e-03  m 0.9974
+epoch  51/150  loss 0.0477  tgt_std 0.821  cos 0.491  9.0s  795 samp/s
+  ep  52/150  step   2900/8400  loss 0.0453  tgt_std 0.819  cos 0.494  lr 1.19e-03  m 0.9974
+epoch  52/150  loss 0.0484  tgt_std 0.821  cos 0.492  9.0s  797 samp/s
+  ep  53/150  step   2950/8400  loss 0.0481  tgt_std 0.814  cos 0.500  lr 1.18e-03  m 0.9974
+epoch  53/150  loss 0.0485  tgt_std 0.822  cos 0.490  9.1s  785 samp/s
+  ep  54/150  step   3000/8400  loss 0.0430  tgt_std 0.822  cos 0.492  lr 1.17e-03  m 0.9974
+epoch  54/150  loss 0.0495  tgt_std 0.823  cos 0.489  9.1s  790 samp/s
+  ep  55/150  step   3050/8400  loss 0.0462  tgt_std 0.827  cos 0.482  lr 1.16e-03  m 0.9975
+epoch  55/150  loss 0.0496  tgt_std 0.824  cos 0.487  9.1s  785 samp/s
+  ep  56/150  step   3100/8400  loss 0.0454  tgt_std 0.813  cos 0.505  lr 1.14e-03  m 0.9975
+epoch  56/150  loss 0.0495  tgt_std 0.824  cos 0.487  9.0s  794 samp/s
+  ep  57/150  step   3150/8400  loss 0.0493  tgt_std 0.828  cos 0.481  lr 1.13e-03  m 0.9975
+epoch  57/150  loss 0.0506  tgt_std 0.824  cos 0.487  9.1s  791 samp/s
+  ep  58/150  step   3200/8400  loss 0.0469  tgt_std 0.831  cos 0.478  lr 1.12e-03  m 0.9975
+epoch  58/150  loss 0.0495  tgt_std 0.825  cos 0.486  9.2s  779 samp/s
+  ep  59/150  step   3250/8400  loss 0.0492  tgt_std 0.830  cos 0.478  lr 1.11e-03  m 0.9975
+  ep  59/150  step   3300/8400  loss 0.0506  tgt_std 0.818  cos 0.493  lr 1.09e-03  m 0.9976
+epoch  59/150  loss 0.0499  tgt_std 0.826  cos 0.485  9.2s  777 samp/s
+  ep  60/150  step   3350/8400  loss 0.0516  tgt_std 0.828  cos 0.483  lr 1.08e-03  m 0.9976
+epoch  60/150  loss 0.0500  tgt_std 0.826  cos 0.485  9.3s  771 samp/s
+  ep  61/150  step   3400/8400  loss 0.0537  tgt_std 0.832  cos 0.476  lr 1.07e-03  m 0.9976
+epoch  61/150  loss 0.0518  tgt_std 0.826  cos 0.485  9.1s  789 samp/s
+  ep  62/150  step   3450/8400  loss 0.0473  tgt_std 0.828  cos 0.481  lr 1.05e-03  m 0.9976
+epoch  62/150  loss 0.0501  tgt_std 0.826  cos 0.484  9.2s  778 samp/s
+  ep  63/150  step   3500/8400  loss 0.0457  tgt_std 0.824  cos 0.490  lr 1.04e-03  m 0.9977
+epoch  63/150  loss 0.0511  tgt_std 0.826  cos 0.484  9.1s  786 samp/s
+  ep  64/150  step   3550/8400  loss 0.0477  tgt_std 0.823  cos 0.490  lr 1.02e-03  m 0.9977
+epoch  64/150  loss 0.0512  tgt_std 0.827  cos 0.483  9.1s  785 samp/s
+  ep  65/150  step   3600/8400  loss 0.0484  tgt_std 0.828  cos 0.483  lr 1.01e-03  m 0.9977
+epoch  65/150  loss 0.0510  tgt_std 0.827  cos 0.484  9.3s  772 samp/s
+  ep  66/150  step   3650/8400  loss 0.0503  tgt_std 0.829  cos 0.482  lr 9.95e-04  m 0.9977
+epoch  66/150  loss 0.0537  tgt_std 0.827  cos 0.483  9.2s  778 samp/s
+  ep  67/150  step   3700/8400  loss 0.0526  tgt_std 0.824  cos 0.488  lr 9.81e-04  m 0.9978
+  ep  67/150  step   3750/8400  loss 0.0518  tgt_std 0.825  cos 0.486  lr 9.67e-04  m 0.9978
+epoch  67/150  loss 0.0523  tgt_std 0.828  cos 0.481  9.2s  777 samp/s
+  ep  68/150  step   3800/8400  loss 0.0576  tgt_std 0.825  cos 0.486  lr 9.52e-04  m 0.9978
+epoch  68/150  loss 0.0522  tgt_std 0.828  cos 0.481  9.1s  788 samp/s
+  ep  69/150  step   3850/8400  loss 0.0522  tgt_std 0.822  cos 0.491  lr 9.38e-04  m 0.9978
+epoch  69/150  loss 0.0523  tgt_std 0.829  cos 0.480  9.1s  789 samp/s
+  ep  70/150  step   3900/8400  loss 0.0506  tgt_std 0.829  cos 0.481  lr 9.23e-04  m 0.9979
+epoch  70/150  loss 0.0536  tgt_std 0.829  cos 0.480  9.0s  795 samp/s
+  ep  71/150  step   3950/8400  loss 0.0530  tgt_std 0.830  cos 0.477  lr 9.09e-04  m 0.9979
+epoch  71/150  loss 0.0530  tgt_std 0.829  cos 0.480  9.2s  777 samp/s
+  ep  72/150  step   4000/8400  loss 0.0493  tgt_std 0.833  cos 0.475  lr 8.94e-04  m 0.9979
+epoch  72/150  loss 0.0524  tgt_std 0.829  cos 0.480  9.2s  779 samp/s
+  ep  73/150  step   4050/8400  loss 0.0590  tgt_std 0.822  cos 0.489  lr 8.79e-04  m 0.9979
+epoch  73/150  loss 0.0535  tgt_std 0.829  cos 0.480  9.2s  777 samp/s
+  ep  74/150  step   4100/8400  loss 0.0465  tgt_std 0.834  cos 0.472  lr 8.64e-04  m 0.9980
+epoch  74/150  loss 0.0533  tgt_std 0.830  cos 0.479  9.1s  787 samp/s
+  ep  75/150  step   4150/8400  loss 0.0553  tgt_std 0.829  cos 0.481  lr 8.50e-04  m 0.9980
+  ep  75/150  step   4200/8400  loss 0.0515  tgt_std 0.836  cos 0.472  lr 8.35e-04  m 0.9980
+epoch  75/150  loss 0.0530  tgt_std 0.830  cos 0.478  9.2s  779 samp/s
+  ep  76/150  step   4250/8400  loss 0.0487  tgt_std 0.828  cos 0.484  lr 8.20e-04  m 0.9980
+epoch  76/150  loss 0.0528  tgt_std 0.830  cos 0.478  9.1s  790 samp/s
+  ep  77/150  step   4300/8400  loss 0.0525  tgt_std 0.828  cos 0.482  lr 8.05e-04  m 0.9980
+epoch  77/150  loss 0.0535  tgt_std 0.830  cos 0.479  9.0s  794 samp/s
+  ep  78/150  step   4350/8400  loss 0.0521  tgt_std 0.826  cos 0.485  lr 7.90e-04  m 0.9981
+epoch  78/150  loss 0.0545  tgt_std 0.830  cos 0.479  9.1s  785 samp/s
+  ep  79/150  step   4400/8400  loss 0.0492  tgt_std 0.826  cos 0.485  lr 7.75e-04  m 0.9981
+epoch  79/150  loss 0.0537  tgt_std 0.830  cos 0.479  9.2s  782 samp/s
+  ep  80/150  step   4450/8400  loss 0.0527  tgt_std 0.834  cos 0.474  lr 7.60e-04  m 0.9981
+epoch  80/150  loss 0.0536  tgt_std 0.829  cos 0.479  9.0s  793 samp/s
+  ep  81/150  step   4500/8400  loss 0.0464  tgt_std 0.827  cos 0.482  lr 7.45e-04  m 0.9981
+epoch  81/150  loss 0.0535  tgt_std 0.830  cos 0.479  8.9s  801 samp/s
+  ep  82/150  step   4550/8400  loss 0.0482  tgt_std 0.830  cos 0.476  lr 7.30e-04  m 0.9982
+epoch  82/150  loss 0.0528  tgt_std 0.830  cos 0.479  9.1s  792 samp/s
+  ep  83/150  step   4600/8400  loss 0.0553  tgt_std 0.830  cos 0.478  lr 7.15e-04  m 0.9982
+epoch  83/150  loss 0.0532  tgt_std 0.829  cos 0.480  9.0s  793 samp/s
+  ep  84/150  step   4650/8400  loss 0.0522  tgt_std 0.830  cos 0.479  lr 7.00e-04  m 0.9982
+  ep  84/150  step   4700/8400  loss 0.0507  tgt_std 0.833  cos 0.472  lr 6.85e-04  m 0.9982
+epoch  84/150  loss 0.0543  tgt_std 0.829  cos 0.480  9.2s  780 samp/s
+  ep  85/150  step   4750/8400  loss 0.0498  tgt_std 0.832  cos 0.474  lr 6.70e-04  m 0.9983
+epoch  85/150  loss 0.0541  tgt_std 0.829  cos 0.480  9.1s  791 samp/s
+  ep  86/150  step   4800/8400  loss 0.0515  tgt_std 0.832  cos 0.474  lr 6.55e-04  m 0.9983
+epoch  86/150  loss 0.0548  tgt_std 0.829  cos 0.481  9.1s  786 samp/s
+  ep  87/150  step   4850/8400  loss 0.0636  tgt_std 0.827  cos 0.485  lr 6.40e-04  m 0.9983
+epoch  87/150  loss 0.0542  tgt_std 0.829  cos 0.480  9.0s  796 samp/s
+  ep  88/150  step   4900/8400  loss 0.0561  tgt_std 0.820  cos 0.493  lr 6.25e-04  m 0.9983
+epoch  88/150  loss 0.0535  tgt_std 0.829  cos 0.480  9.0s  798 samp/s
+  ep  89/150  step   4950/8400  loss 0.0555  tgt_std 0.827  cos 0.483  lr 6.10e-04  m 0.9984
+epoch  89/150  loss 0.0533  tgt_std 0.829  cos 0.481  9.2s  782 samp/s
+  ep  90/150  step   5000/8400  loss 0.0551  tgt_std 0.838  cos 0.469  lr 5.96e-04  m 0.9984
+epoch  90/150  loss 0.0535  tgt_std 0.829  cos 0.481  9.1s  789 samp/s
+  ep  91/150  step   5050/8400  loss 0.0477  tgt_std 0.834  cos 0.473  lr 5.81e-04  m 0.9984
+epoch  91/150  loss 0.0541  tgt_std 0.828  cos 0.482  9.1s  788 samp/s
+  ep  92/150  step   5100/8400  loss 0.0527  tgt_std 0.839  cos 0.466  lr 5.66e-04  m 0.9984
+  ep  92/150  step   5150/8400  loss 0.0525  tgt_std 0.829  cos 0.482  lr 5.52e-04  m 0.9985
+epoch  92/150  loss 0.0530  tgt_std 0.828  cos 0.482  9.0s  796 samp/s
+  ep  93/150  step   5200/8400  loss 0.0528  tgt_std 0.830  cos 0.480  lr 5.38e-04  m 0.9985
+epoch  93/150  loss 0.0532  tgt_std 0.828  cos 0.482  9.1s  792 samp/s
+  ep  94/150  step   5250/8400  loss 0.0506  tgt_std 0.827  cos 0.481  lr 5.23e-04  m 0.9985
+epoch  94/150  loss 0.0531  tgt_std 0.827  cos 0.483  9.0s  793 samp/s
+  ep  95/150  step   5300/8400  loss 0.0653  tgt_std 0.820  cos 0.490  lr 5.09e-04  m 0.9985
+epoch  95/150  loss 0.0534  tgt_std 0.827  cos 0.483  9.1s  784 samp/s
+  ep  96/150  step   5350/8400  loss 0.0510  tgt_std 0.827  cos 0.484  lr 4.95e-04  m 0.9985
+epoch  96/150  loss 0.0540  tgt_std 0.827  cos 0.483  9.0s  794 samp/s
+  ep  97/150  step   5400/8400  loss 0.0580  tgt_std 0.827  cos 0.484  lr 4.81e-04  m 0.9986
+epoch  97/150  loss 0.0532  tgt_std 0.827  cos 0.484  9.1s  784 samp/s
+  ep  98/150  step   5450/8400  loss 0.0569  tgt_std 0.836  cos 0.472  lr 4.67e-04  m 0.9986
+epoch  98/150  loss 0.0529  tgt_std 0.827  cos 0.484  9.2s  779 samp/s
+  ep  99/150  step   5500/8400  loss 0.0601  tgt_std 0.828  cos 0.483  lr 4.53e-04  m 0.9986
+epoch  99/150  loss 0.0538  tgt_std 0.827  cos 0.484  9.2s  778 samp/s
+  ep 100/150  step   5550/8400  loss 0.0537  tgt_std 0.828  cos 0.484  lr 4.39e-04  m 0.9986
+  ep 100/150  step   5600/8400  loss 0.0556  tgt_std 0.831  cos 0.478  lr 4.26e-04  m 0.9987
+epoch 100/150  loss 0.0547  tgt_std 0.827  cos 0.485  9.3s  774 samp/s
+  ep 101/150  step   5650/8400  loss 0.0580  tgt_std 0.839  cos 0.467  lr 4.12e-04  m 0.9987
+epoch 101/150  loss 0.0532  tgt_std 0.826  cos 0.486  9.2s  781 samp/s
+  ep 102/150  step   5700/8400  loss 0.0519  tgt_std 0.830  cos 0.482  lr 3.99e-04  m 0.9987
+epoch 102/150  loss 0.0536  tgt_std 0.826  cos 0.486  9.0s  792 samp/s
+  ep 103/150  step   5750/8400  loss 0.0490  tgt_std 0.816  cos 0.501  lr 3.86e-04  m 0.9987
+epoch 103/150  loss 0.0526  tgt_std 0.825  cos 0.487  9.0s  798 samp/s
+  ep 104/150  step   5800/8400  loss 0.0495  tgt_std 0.827  cos 0.487  lr 3.73e-04  m 0.9988
+epoch 104/150  loss 0.0527  tgt_std 0.825  cos 0.487  9.2s  777 samp/s
+  ep 105/150  step   5850/8400  loss 0.0526  tgt_std 0.819  cos 0.496  lr 3.60e-04  m 0.9988
+epoch 105/150  loss 0.0533  tgt_std 0.825  cos 0.487  9.3s  771 samp/s
+  ep 106/150  step   5900/8400  loss 0.0618  tgt_std 0.818  cos 0.497  lr 3.47e-04  m 0.9988
+epoch 106/150  loss 0.0540  tgt_std 0.825  cos 0.488  9.2s  776 samp/s
+  ep 107/150  step   5950/8400  loss 0.0477  tgt_std 0.825  cos 0.487  lr 3.34e-04  m 0.9988
+epoch 107/150  loss 0.0521  tgt_std 0.824  cos 0.489  9.2s  781 samp/s
+  ep 108/150  step   6000/8400  loss 0.0554  tgt_std 0.824  cos 0.489  lr 3.22e-04  m 0.9989
+epoch 108/150  loss 0.0525  tgt_std 0.824  cos 0.490  9.1s  788 samp/s
+  ep 109/150  step   6050/8400  loss 0.0510  tgt_std 0.825  cos 0.491  lr 3.10e-04  m 0.9989
+  ep 109/150  step   6100/8400  loss 0.0533  tgt_std 0.825  cos 0.491  lr 2.98e-04  m 0.9989
+epoch 109/150  loss 0.0540  tgt_std 0.824  cos 0.490  9.1s  788 samp/s
+  ep 110/150  step   6150/8400  loss 0.0504  tgt_std 0.819  cos 0.498  lr 2.86e-04  m 0.9989
+epoch 110/150  loss 0.0526  tgt_std 0.824  cos 0.490  9.0s  796 samp/s
+  ep 111/150  step   6200/8400  loss 0.0541  tgt_std 0.826  cos 0.484  lr 2.74e-04  m 0.9990
+epoch 111/150  loss 0.0541  tgt_std 0.823  cos 0.492  9.2s  777 samp/s
+  ep 112/150  step   6250/8400  loss 0.0522  tgt_std 0.823  cos 0.494  lr 2.63e-04  m 0.9990
+epoch 112/150  loss 0.0531  tgt_std 0.823  cos 0.492  9.1s  789 samp/s
+  ep 113/150  step   6300/8400  loss 0.0603  tgt_std 0.818  cos 0.500  lr 2.51e-04  m 0.9990
+epoch 113/150  loss 0.0536  tgt_std 0.822  cos 0.493  9.2s  781 samp/s
+  ep 114/150  step   6350/8400  loss 0.0537  tgt_std 0.821  cos 0.495  lr 2.40e-04  m 0.9990
+epoch 114/150  loss 0.0530  tgt_std 0.822  cos 0.493  9.1s  790 samp/s
+  ep 115/150  step   6400/8400  loss 0.0509  tgt_std 0.821  cos 0.495  lr 2.29e-04  m 0.9990
+epoch 115/150  loss 0.0531  tgt_std 0.822  cos 0.493  9.3s  770 samp/s
+  ep 116/150  step   6450/8400  loss 0.0503  tgt_std 0.823  cos 0.492  lr 2.19e-04  m 0.9991
+epoch 116/150  loss 0.0526  tgt_std 0.821  cos 0.494  9.1s  785 samp/s
+  ep 117/150  step   6500/8400  loss 0.0483  tgt_std 0.818  cos 0.500  lr 2.08e-04  m 0.9991
+  ep 117/150  step   6550/8400  loss 0.0497  tgt_std 0.817  cos 0.498  lr 1.98e-04  m 0.9991
+epoch 117/150  loss 0.0522  tgt_std 0.821  cos 0.495  9.0s  796 samp/s
+  ep 118/150  step   6600/8400  loss 0.0515  tgt_std 0.817  cos 0.505  lr 1.88e-04  m 0.9991
+epoch 118/150  loss 0.0528  tgt_std 0.821  cos 0.495  9.1s  787 samp/s
+  ep 119/150  step   6650/8400  loss 0.0564  tgt_std 0.822  cos 0.494  lr 1.78e-04  m 0.9992
+epoch 119/150  loss 0.0524  tgt_std 0.820  cos 0.496  9.2s  780 samp/s
+  ep 120/150  step   6700/8400  loss 0.0539  tgt_std 0.814  cos 0.509  lr 1.68e-04  m 0.9992
+epoch 120/150  loss 0.0527  tgt_std 0.820  cos 0.496  9.0s  793 samp/s
+  ep 121/150  step   6750/8400  loss 0.0576  tgt_std 0.821  cos 0.496  lr 1.59e-04  m 0.9992
+epoch 121/150  loss 0.0525  tgt_std 0.820  cos 0.497  9.1s  785 samp/s
+  ep 122/150  step   6800/8400  loss 0.0482  tgt_std 0.818  cos 0.504  lr 1.50e-04  m 0.9992
+epoch 122/150  loss 0.0522  tgt_std 0.819  cos 0.498  9.2s  783 samp/s
+  ep 123/150  step   6850/8400  loss 0.0491  tgt_std 0.817  cos 0.504  lr 1.41e-04  m 0.9993
+epoch 123/150  loss 0.0519  tgt_std 0.819  cos 0.498  9.2s  780 samp/s
+  ep 124/150  step   6900/8400  loss 0.0501  tgt_std 0.825  cos 0.490  lr 1.33e-04  m 0.9993
+epoch 124/150  loss 0.0519  tgt_std 0.819  cos 0.498  9.2s  781 samp/s
+  ep 125/150  step   6950/8400  loss 0.0487  tgt_std 0.821  cos 0.493  lr 1.24e-04  m 0.9993
+  ep 125/150  step   7000/8400  loss 0.0531  tgt_std 0.829  cos 0.481  lr 1.16e-04  m 0.9993
+epoch 125/150  loss 0.0530  tgt_std 0.819  cos 0.499  9.0s  793 samp/s
+  ep 126/150  step   7050/8400  loss 0.0516  tgt_std 0.818  cos 0.503  lr 1.08e-04  m 0.9994
+epoch 126/150  loss 0.0525  tgt_std 0.818  cos 0.500  9.1s  786 samp/s
+  ep 127/150  step   7100/8400  loss 0.0507  tgt_std 0.815  cos 0.507  lr 1.01e-04  m 0.9994
+epoch 127/150  loss 0.0517  tgt_std 0.819  cos 0.499  9.0s  799 samp/s
+  ep 128/150  step   7150/8400  loss 0.0515  tgt_std 0.819  cos 0.500  lr 9.32e-05  m 0.9994
+epoch 128/150  loss 0.0517  tgt_std 0.818  cos 0.500  9.2s  779 samp/s
+  ep 129/150  step   7200/8400  loss 0.0562  tgt_std 0.816  cos 0.503  lr 8.61e-05  m 0.9994
+epoch 129/150  loss 0.0521  tgt_std 0.818  cos 0.501  9.2s  778 samp/s
+  ep 130/150  step   7250/8400  loss 0.0536  tgt_std 0.818  cos 0.500  lr 7.93e-05  m 0.9995
+epoch 130/150  loss 0.0512  tgt_std 0.817  cos 0.502  9.0s  795 samp/s
+  ep 131/150  step   7300/8400  loss 0.0482  tgt_std 0.821  cos 0.497  lr 7.28e-05  m 0.9995
+epoch 131/150  loss 0.0512  tgt_std 0.817  cos 0.502  9.1s  787 samp/s
+  ep 132/150  step   7350/8400  loss 0.0483  tgt_std 0.820  cos 0.501  lr 6.65e-05  m 0.9995
+epoch 132/150  loss 0.0501  tgt_std 0.817  cos 0.502  9.0s  793 samp/s
+  ep 133/150  step   7400/8400  loss 0.0495  tgt_std 0.815  cos 0.508  lr 6.05e-05  m 0.9995
+epoch 133/150  loss 0.0517  tgt_std 0.816  cos 0.503  9.1s  791 samp/s
+  ep 134/150  step   7450/8400  loss 0.0585  tgt_std 0.809  cos 0.514  lr 5.48e-05  m 0.9995
+  ep 134/150  step   7500/8400  loss 0.0504  tgt_std 0.814  cos 0.504  lr 4.93e-05  m 0.9996
+epoch 134/150  loss 0.0514  tgt_std 0.817  cos 0.502  9.2s  782 samp/s
+  ep 135/150  step   7550/8400  loss 0.0553  tgt_std 0.817  cos 0.504  lr 4.42e-05  m 0.9996
+epoch 135/150  loss 0.0518  tgt_std 0.817  cos 0.503  9.0s  794 samp/s
+  ep 136/150  step   7600/8400  loss 0.0495  tgt_std 0.825  cos 0.489  lr 3.93e-05  m 0.9996
+epoch 136/150  loss 0.0520  tgt_std 0.816  cos 0.503  9.0s  797 samp/s
+  ep 137/150  step   7650/8400  loss 0.0498  tgt_std 0.821  cos 0.496  lr 3.47e-05  m 0.9996
+epoch 137/150  loss 0.0510  tgt_std 0.816  cos 0.504  9.3s  770 samp/s
+  ep 138/150  step   7700/8400  loss 0.0545  tgt_std 0.814  cos 0.507  lr 3.04e-05  m 0.9997
+epoch 138/150  loss 0.0512  tgt_std 0.816  cos 0.504  9.2s  783 samp/s
+  ep 139/150  step   7750/8400  loss 0.0562  tgt_std 0.821  cos 0.498  lr 2.64e-05  m 0.9997
+epoch 139/150  loss 0.0515  tgt_std 0.815  cos 0.504  9.3s  772 samp/s
+  ep 140/150  step   7800/8400  loss 0.0524  tgt_std 0.816  cos 0.505  lr 2.26e-05  m 0.9997
+epoch 140/150  loss 0.0514  tgt_std 0.816  cos 0.504  9.1s  787 samp/s
+  ep 141/150  step   7850/8400  loss 0.0507  tgt_std 0.810  cos 0.512  lr 1.92e-05  m 0.9997
+epoch 141/150  loss 0.0516  tgt_std 0.815  cos 0.505  9.1s  786 samp/s
+  ep 142/150  step   7900/8400  loss 0.0464  tgt_std 0.814  cos 0.506  lr 1.61e-05  m 0.9998
+  ep 142/150  step   7950/8400  loss 0.0501  tgt_std 0.812  cos 0.508  lr 1.32e-05  m 0.9998
+epoch 142/150  loss 0.0510  tgt_std 0.815  cos 0.505  9.1s  784 samp/s
+  ep 143/150  step   8000/8400  loss 0.0451  tgt_std 0.805  cos 0.518  lr 1.07e-05  m 0.9998
+epoch 143/150  loss 0.0504  tgt_std 0.815  cos 0.505  9.2s  780 samp/s
+  ep 144/150  step   8050/8400  loss 0.0503  tgt_std 0.804  cos 0.523  lr 8.40e-06  m 0.9998
+epoch 144/150  loss 0.0514  tgt_std 0.815  cos 0.506  9.2s  778 samp/s
+  ep 145/150  step   8100/8400  loss 0.0541  tgt_std 0.811  cos 0.512  lr 6.45e-06  m 0.9999
+epoch 145/150  loss 0.0514  tgt_std 0.815  cos 0.506  9.3s  770 samp/s
+  ep 146/150  step   8150/8400  loss 0.0483  tgt_std 0.813  cos 0.507  lr 4.79e-06  m 0.9999
+epoch 146/150  loss 0.0507  tgt_std 0.815  cos 0.506  9.1s  791 samp/s
+  ep 147/150  step   8200/8400  loss 0.0536  tgt_std 0.813  cos 0.508  lr 3.43e-06  m 0.9999
+epoch 147/150  loss 0.0514  tgt_std 0.815  cos 0.506  9.0s  800 samp/s
+  ep 148/150  step   8250/8400  loss 0.0466  tgt_std 0.814  cos 0.510  lr 2.37e-06  m 0.9999
+epoch 148/150  loss 0.0510  tgt_std 0.815  cos 0.506  9.0s  793 samp/s
+  ep 149/150  step   8300/8400  loss 0.0494  tgt_std 0.813  cos 0.508  lr 1.61e-06  m 1.0000
+epoch 149/150  loss 0.0518  tgt_std 0.814  cos 0.506  9.2s  782 samp/s
+  ep 150/150  step   8350/8400  loss 0.0540  tgt_std 0.818  cos 0.501  lr 1.16e-06  m 1.0000
+  ep 150/150  step   8400/8400  loss 0.0493  tgt_std 0.818  cos 0.500  lr 1.00e-06  m 1.0000
+epoch 150/150  loss 0.0507  tgt_std 0.815  cos 0.506  9.1s  789 samp/s
+
+done. metrics -> E:\CS1980\code\runs\xrf55_jepa_base\metrics.csv
+      weights -> E:\CS1980\code\runs\xrf55_jepa_base\ckpt_last.pt
+  exit 0
+
+########## LR SWEEP  2026-11-04 23:42:23
+  $ scripts/sweep_xrf55_lr.py --checkpoint runs/xrf55_jepa_base/ckpt_last.pt --epochs 40
+15 runs at 40 epochs, 100% labels, seed 0
+results -> results/xrf55_lr_sweep.csv
+
+  linear_probe  lr 0.001    ok   40.8s
+  linear_probe  lr 0.003    ok   40.0s
+  linear_probe  lr 0.01     ok   39.9s
+  linear_probe  lr 0.03     ok   39.6s
+  linear_probe  lr 0.1      ok   39.9s
+  linear_probe  lr 0.3      ok   39.8s
+  linear_probe  lr 1        ok   39.7s
+  finetune      lr 0.0001   ok  826.9s
+  finetune      lr 0.0003   ok  826.0s
+  finetune      lr 0.001    ok  828.8s
+  finetune      lr 0.003    ok  829.3s
+  scratch       lr 0.0001   ok  843.6s
+  scratch       lr 0.0003   ok  826.1s
+  scratch       lr 0.001    ok  827.0s
+  scratch       lr 0.003    ok  824.3s
+
+15/15 ok in 115.2 min
+
+protocol              lr   val_acc  test_macroF1
+------------------------------------------------
+linear_probe       0.001     24.05         21.01
+linear_probe       0.003     37.60         35.08
+linear_probe        0.01     51.82         48.54
+linear_probe        0.03     59.42         54.68  <-- picked
+linear_probe         0.1     59.42         55.68
+linear_probe         0.3     57.11         53.11
+linear_probe           1     52.73         49.83
+
+finetune          0.0001     53.39         47.28
+finetune          0.0003     84.79         77.40
+finetune           0.001     90.50         84.80
+finetune           0.003     91.40         85.95  <-- picked
+
+scratch           0.0001     45.04         40.69
+scratch           0.0003     80.74         74.82
+scratch            0.001     88.60         81.62
+scratch            0.003     89.01         83.23  <-- picked
+
+paste into the study:
+  --set eval.lr_finetune=0.003 eval.lr_linear_probe=0.03 eval.lr_scratch=0.003

@@ -1,0 +1,39 @@
+# Tiny CPU configuration. Not a real run -- it exists to prove the whole
+# pretraining path executes end to end in well under a minute.
+run:
+  name: smoke_cpu
+  seed: 0
+  device: cpu
+  out_dir: runs
+
+data:
+  dataset: ut_har
+  normalize: zscore
+  antenna_layout: flat
+
+mask:
+  n_target_blocks: 4
+  target_scale: [0.10, 0.20]
+  target_aspect: [0.75, 1.5]
+  context_scale: [0.85, 1.0]
+  min_visible_cells: 16
+
+model:
+  encoder: tiny
+  pred_dim: 32
+  pred_depth: 2
+  pred_heads: 2
+  ema_base: 0.996
+  ema_final: 1.0
+  loss: smooth_l1
+
+train:
+  epochs: 2
+  batch_size: 16
+  num_workers: 0
+  lr: 1.0e-3
+  warmup_epochs: 1
+  amp: "off"
+  log_every: 2
+  ckpt_every: 0
+  limit_batches: 5

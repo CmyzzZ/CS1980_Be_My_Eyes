@@ -1,0 +1,55 @@
+waiting for pid 26180 to exit (poll 30s, give up after 3.0 h)
+pid 26180 gone after 48.2 min; taking over at 2026-11-05 01:37:35
+repo   : E:\CS1980\code
+python : C:\Users\cmy20\miniconda\python.exe
+pretrain : 150/150 epochs   checkpoint: True
+sweep    : 15/17 runs
+study    : 0/45 runs
+
+########## PRETRAIN skipped (150 epochs on disk)  2026-11-05 01:37:35
+
+########## LR SWEEP  2026-11-05 01:37:35
+  $ scripts/sweep_xrf55_lr.py --checkpoint runs/xrf55_jepa_base/ckpt_last.pt --epochs 40
+17 runs at 40 epochs, 100% labels, seed 0
+15 already in results/xrf55_lr_sweep.csv, 2 to go
+
+  finetune      lr 0.01     ok  825.0s
+  scratch       lr 0.01     ok  824.7s
+
+2/2 ok in 27.5 min
+
+protocol              lr   val_acc  test_macroF1
+------------------------------------------------
+linear_probe       0.001     24.05         21.01
+linear_probe       0.003     37.60         35.08
+linear_probe        0.01     51.82         48.54
+linear_probe        0.03     59.42         54.68  <-- picked
+linear_probe         0.1     59.42         55.68
+linear_probe         0.3     57.11         53.11
+linear_probe           1     52.73         49.83
+
+finetune          0.0001     53.39         47.28
+finetune          0.0003     84.79         77.40
+finetune           0.001     90.50         84.80
+finetune           0.003     91.40         85.95  <-- picked
+finetune            0.01     91.24         86.35
+
+scratch           0.0001     45.04         40.69
+scratch           0.0003     80.74         74.82
+scratch            0.001     88.60         81.62
+scratch            0.003     89.01         83.23  <-- picked
+scratch             0.01     88.76         83.41
+
+paste into the study:
+  --set eval.lr_finetune=0.003 eval.lr_linear_probe=0.03 eval.lr_scratch=0.003
+  exit 0
+
+########## LABEL-EFFICIENCY STUDY  2026-11-05 02:05:05
+  $ scripts/study_xrf55_labels.py --checkpoint runs/xrf55_jepa_base/ckpt_last.pt --lrs-from-sweep
+rates taken from results/xrf55_lr_sweep.csv (selected on val_acc)
+45 runs planned, 0 already in results/xrf55_label_efficiency.csv, 45 to go
+rates: probe 0.03  finetune 0.003  scratch 0.003
+deadline 08:15 (6.17 h from now); a run starts only if it is predicted to finish by then
+
+  linear_probe  frac 0.01   seed 0  ok    0.6 min
+  finetune      frac 0.01   seed 0  ok  266.4 min

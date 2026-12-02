@@ -1,0 +1,4 @@
+timestamp,run_name,dataset,protocol,encoder,encoder_source,checkpoint,label_fraction,n_train,seed,epochs,lr,best_epoch,val_acc,test_acc,test_macro_f1,test_balanced_acc,train_time_s,params_M,device
+2026-10-15T21:50:16+00:00,eval_40ep,ut_har,linear_probe,base,target,runs/collapse_probe_40ep/ckpt_last.pt,1.0,3977,0,100,0.01,82,88.91,86.2,79.76,78.19,2.2,0.002,cuda
+2026-10-15T21:57:46+00:00,eval_40ep,ut_har,finetune,base,target,runs/collapse_probe_40ep/ckpt_last.pt,1.0,3977,0,100,0.0001,29,100.0,99.0,98.18,98.15,449.4,2.759,cuda
+2026-10-15T22:05:15+00:00,eval_40ep,ut_har,scratch,base,random_init,,1.0,3977,0,100,0.001,24,100.0,98.2,96.89,96.9,448.5,2.759,cuda

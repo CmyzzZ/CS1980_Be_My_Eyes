@@ -1,0 +1,27 @@
+override       : eval.protocols=['scratch']
+override       : eval.label_fraction=0.01
+override       : run.seed=0
+override       : eval.lr_scratch=0.003
+override       : eval.checkpoint=runs/xrf55_jepa_base/ckpt_last.pt
+override       : eval.results_csv=results/xrf55_label_efficiency.csv
+override       : run.name=study_scratch_f0.01_s0
+
+=== scratch | encoder=base source=random_init | n_train=55 (1% of labels) ===
+    schedule: 1500 epochs x 1 steps = 1500 steps  (lr 0.003, val every 15 ep)
+    ep  150/1500  loss 0.0067  val_acc 0.0967  (best 0.0967 @ 150)
+    ep  300/1500  loss 0.0006  val_acc 0.0967  (best 0.0983 @ 210)
+    ep  450/1500  loss 0.0004  val_acc 0.0967  (best 0.0983 @ 210)
+    ep  600/1500  loss 0.0003  val_acc 0.0959  (best 0.0983 @ 210)
+    ep  750/1500  loss 0.0002  val_acc 0.0950  (best 0.0983 @ 210)
+    ep  900/1500  loss 0.0002  val_acc 0.0950  (best 0.0983 @ 210)
+    ep 1050/1500  loss 0.0002  val_acc 0.0950  (best 0.0983 @ 210)
+    ep 1200/1500  loss 0.0002  val_acc 0.0950  (best 0.0983 @ 210)
+    ep 1350/1500  loss 0.0002  val_acc 0.0959  (best 0.0983 @ 210)
+    ep 1500/1500  loss 0.0002  val_acc 0.0950  (best 0.0983 @ 210)
+    -> test acc 9.37%  macro-F1 9.43  balanced 9.37%  (254s)
+
+results appended to E:\CS1980\code\results\xrf55_label_efficiency.csv
+
+protocol        test_acc  macro_f1  balanced
+--------------------------------------------
+scratch             9.37      9.43      9.37

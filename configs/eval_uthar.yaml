@@ -1,0 +1,45 @@
+# Downstream evaluation on UT-HAR.
+#
+# Pass the pretraining checkpoint on the command line:
+#   --set eval.checkpoint=runs/uthar_jepa_base/ckpt_last.pt
+#
+# 'scratch' ignores the checkpoint by construction -- it is the random-init
+# control and must share every other setting with 'finetune'.
+run:
+  name: eval_uthar
+  seed: 0
+  device: auto
+  out_dir: runs
+
+data:
+  dataset: ut_har
+  normalize: zscore
+  antenna_layout: flat
+
+model:
+  encoder: base
+
+eval:
+  protocols: ["linear_probe", "finetune", "scratch"]
+  checkpoint: null
+  encoder_source: target
+  pool: gap
+  head_bn: false
+  dropout: 0.0
+
+  epochs: 100
+  batch_size: 128
+  num_workers: 0
+  lr_linear_probe: 1.0e-2
+  lr_finetune: 1.0e-4
+  lr_scratch: 1.0e-3
+  encoder_lr_scale: 1.0
+  min_lr: 1.0e-6
+  warmup_epochs: 5
+  weight_decay: 0.05
+  amp: bf16
+  grad_clip: 1.0
+  label_smoothing: 0.0
+  label_fraction: 1.0
+
+  results_csv: results/results.csv

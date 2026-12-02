@@ -1,0 +1,69 @@
+waiting for pid 34464 to exit (poll 10s, give up after 0.5 h)
+pid 34464 gone after 3.0 min; taking over at 2026-11-05 07:43:50
+repo   : E:\CS1980\code
+python : C:\Users\cmy20\miniconda\python.exe
+pretrain : 150/150 epochs   checkpoint: True
+sweep    : 17/17 runs
+study    : 3/45 runs
+
+########## PRETRAIN skipped (150 epochs on disk)  2026-11-05 07:43:50
+
+########## SWEEP skipped (17 runs on disk)  2026-11-05 07:43:50
+
+########## LABEL-EFFICIENCY STUDY  2026-11-05 07:43:50
+  $ scripts/study_xrf55_labels.py --checkpoint runs/xrf55_jepa_base/ckpt_last.pt --lrs-from-sweep
+rates taken from results/xrf55_lr_sweep.csv (selected on val_acc)
+45 runs planned, 3 already in results/xrf55_label_efficiency.csv, 42 to go
+rates: probe 0.03  finetune 0.003  scratch 0.003
+  exit 1
+
+########## SUMMARIES  2026-11-05 07:43:50
+  $ scripts/sweep_xrf55_lr.py --summary-only
+
+protocol              lr   val_acc  test_macroF1
+------------------------------------------------
+linear_probe       0.001     24.05         21.01
+linear_probe       0.003     37.60         35.08
+linear_probe        0.01     51.82         48.54
+linear_probe        0.03     59.42         54.68  <-- picked
+linear_probe         0.1     59.42         55.68
+linear_probe         0.3     57.11         53.11
+linear_probe           1     52.73         49.83
+
+finetune          0.0001     53.39         47.28
+finetune          0.0003     84.79         77.40
+finetune           0.001     90.50         84.80
+finetune           0.003     91.40         85.95  <-- picked
+finetune            0.01     91.24         86.35
+
+scratch           0.0001     45.04         40.69
+scratch           0.0003     80.74         74.82
+scratch            0.001     88.60         81.62
+scratch            0.003     89.01         83.23  <-- picked
+scratch             0.01     88.76         83.41
+
+paste into the study:
+  --set eval.lr_finetune=0.003 eval.lr_linear_probe=0.03 eval.lr_scratch=0.003
+  exit 0
+  $ scripts/study_xrf55_labels.py --summary-only
+
+macro-F1 (%), mean of available seeds
+ fraction  n_train per class   linear  finetune   random  ft - rand
+-------------------------------------------------------------------
+     0.01       55       1.0     9.50     9.10     9.43      -0.33
+     0.05      385       7.0        -        -        -          -
+      0.1      715      13.0        -        -        -          -
+     0.25     1815      33.0        -        -        -          -
+        1     7260     132.0        -        -        -          -
+
+paired finetune - random init, per seed (macro-F1)
+  frac 0.01   mean  -0.33   s0: -0.33
+
+  positive in 0/1 paired comparisons
+  exit 0
+
+########## ALL DONE in 0.00 h  2026-11-05 07:43:50
+pretrain : 150/150 epochs   checkpoint: True
+sweep    : 17/17 runs
+study    : 3/45 runs
+run_night exit 0

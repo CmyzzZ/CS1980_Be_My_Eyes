@@ -1,0 +1,7 @@
+timestamp,run_name,dataset,protocol,encoder,encoder_source,checkpoint,label_fraction,n_train,seed,epochs,lr,best_epoch,val_acc,test_acc,test_macro_f1,test_balanced_acc,train_time_s,params_M,device
+2026-10-21T19:45:11+00:00,lfval_0.01,ut_har,linear_probe,base,target,runs/uthar_jepa_base/ckpt_last.pt,0.01,40,0,100,0.01,86,68.35,68.6,57.82,59.12,0.2,0.002,cuda
+2026-10-21T19:45:37+00:00,lfval_0.01,ut_har,finetune,base,target,runs/uthar_jepa_base/ckpt_last.pt,0.01,40,0,100,0.0001,80,61.69,64.0,45.23,47.05,25.3,2.759,cuda
+2026-10-21T19:46:03+00:00,lfval_0.01,ut_har,scratch,base,random_init,,0.01,40,0,100,0.001,50,62.3,64.8,51.16,52.06,25.2,2.759,cuda
+2026-10-21T19:46:09+00:00,lfval_0.10,ut_har,linear_probe,base,target,runs/uthar_jepa_base/ckpt_last.pt,0.1,397,0,100,0.01,67,88.1,88.0,82.32,82.0,0.3,0.002,cuda
+2026-10-21T19:47:13+00:00,lfval_0.10,ut_har,finetune,base,target,runs/uthar_jepa_base/ckpt_last.pt,0.1,397,0,100,0.0001,89,86.49,84.4,72.87,74.18,63.3,2.759,cuda
+2026-10-21T19:48:16+00:00,lfval_0.10,ut_har,scratch,base,random_init,,0.1,397,0,100,0.001,82,92.94,90.4,84.82,84.87,63.0,2.759,cuda

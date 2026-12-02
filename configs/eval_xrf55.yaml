@@ -1,0 +1,59 @@
+# Downstream evaluation on XRF55 WiFi (Scene 1), 55 classes.
+#
+# Pass the pretraining checkpoint on the command line:
+#   --set eval.checkpoint=runs/xrf55_jepa_base/ckpt_last.pt
+#
+# 'scratch' ignores the checkpoint by construction -- it is the random-init
+# control and must share every other setting with 'finetune'.
+#
+# The learning rates below are placeholders until the sweep has run. On UT-HAR
+# an untuned lr_finetune made pretraining look actively harmful (-11.95
+# macro-F1) and the sign reversed once both protocols sat at their own optimum,
+# so these must be swept per protocol before any comparison is reported.
+run:
+  name: eval_xrf55
+  seed: 0
+  device: auto
+  out_dir: runs
+
+data:
+  dataset: xrf55
+  root: null
+  normalize: zscore
+  xrf_layout: links
+  xrf_time_stride: 1
+
+model:
+  encoder: base
+  stem_kernel: [15, 3]
+  stem_stride: [8, 1]
+  strides: [[2, 2], [2, 1], [2, 1]]
+
+eval:
+  protocols: ["linear_probe", "finetune", "scratch"]
+  checkpoint: null
+  encoder_source: target
+  pool: gap
+  head_bn: false
+  dropout: 0.0
+
+  epochs: 100
+  batch_size: 128
+  num_workers: 4
+  lr_linear_probe: 1.0e-2
+  lr_finetune: 1.0e-3
+  lr_scratch: 1.0e-3
+  encoder_lr_scale: 1.0
+  min_lr: 1.0e-6
+  warmup_epochs: 5
+  weight_decay: 0.05
+  amp: bf16
+  grad_clip: 1.0
+  label_smoothing: 0.0
+  label_fraction: 1.0
+  # Equalises the optimizer budget across label fractions. Without it the 1%
+  # runs get a fraction of the steps the 100% runs do, which on UT-HAR looked
+  # exactly like "pretraining does not help at low label counts".
+  min_steps: 1500
+
+  results_csv: results/xrf55_results.csv

@@ -1,0 +1,39 @@
+# Dataset. XRF55 is 106 GB on disk here; fetch it with scripts/download_xrf55.py
+# rather than storing it in the repository.
+data/
+
+# Model checkpoints. 50 MB each, 17 of them -- past GitHub's practical limit and
+# regenerable from configs/xrf55_base.yaml in 23 minutes.
+*.pt
+*.pth
+
+# Run artefacts. Logs and metrics.csv are kept on purpose: they are the evidence
+# behind the reported numbers. Everything below is scratch.
+runs/**/*.err
+runs/smoke_*/
+runs/gpu_check/
+runs/collapse_probe_40ep/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments and editors
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+
+# Credentials. None of these live in the repo; listed so an accident cannot
+# become a commit.
+kaggle.json
+.env
+.env.*
+*.pem
+*.key
+
+# Session-local state, not a result
+runs/study_deadline.txt

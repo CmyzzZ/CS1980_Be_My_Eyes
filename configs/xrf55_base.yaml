@@ -1,0 +1,75 @@
+# JEPA pretraining on XRF55 WiFi (Scene 1), RTX 4070 Laptop (8 GB).
+#
+# Why this stride schedule. The input is (9, 1000, 30): a long time axis and a
+# narrow subcarrier axis. The UT-HAR schedule takes three stride-2 steps on
+# both axes, which collapses 30 subcarriers to 4 -- too few to sample a mask
+# block from. Downsampling time hard and subcarriers once lands on
+# 16 x 15 = 240 cells with both axes healthy, at 2.769M parameters, which is
+# within 0.5% of the UT-HAR encoder so the two stay comparable.
+#
+#   (9, 1000, 30) -> (32, 125, 30) -> (64, 63, 15) -> (128, 32, 15) -> (256, 16, 15)
+#                      stem (8,1)       s1 (2,2)        s2 (2,1)         s3 (2,1)
+#
+# One cell spans 312 ms x 2 subcarriers.
+#
+# The stem kernel is 15 tall, not 7. A stride of 8 under a 7-tall kernel would
+# leave input rows that no filter ever covers; 15 keeps consecutive taps
+# overlapping by 7 samples, which also low-passes before an 8x decimation.
+#
+# Measured: 163 ms/step at batch 128 (2.29 GB peak), 94 steps/epoch,
+# 15.4 s/epoch, so 150 epochs is about 38 minutes. 150 comes from the UT-HAR
+# duration ablation, where downstream macro-F1 plateaued after ~150 epochs.
+run:
+  name: xrf55_jepa_base
+  seed: 0
+  device: auto
+  out_dir: runs
+
+data:
+  dataset: xrf55
+  root: null
+  normalize: zscore
+  xrf_layout: links
+  xrf_time_stride: 1        # keep the documented 200 Hz
+
+mask:
+  # Identical to the UT-HAR run. The scales are fractions of the grid, so they
+  # transfer unchanged; the larger grid leaves a slightly higher visible
+  # fraction (~0.50 against 0.43), which is a property of the grid and not a
+  # recipe change.
+  n_target_blocks: 4
+  target_scale: [0.10, 0.20]
+  target_aspect: [0.75, 1.5]
+  context_scale: [0.85, 1.0]
+  context_aspect: [1.0, 1.0]
+  min_visible_cells: 16
+
+model:
+  objective: jepa
+  encoder: base
+  stem_kernel: [15, 3]
+  stem_stride: [8, 1]
+  strides: [[2, 2], [2, 1], [2, 1]]
+  pred_dim: 128
+  pred_depth: 3
+  pred_heads: 4
+  ema_base: 0.996
+  ema_final: 1.0
+  loss: smooth_l1
+  normalize_targets: true
+
+train:
+  epochs: 150
+  batch_size: 128
+  # Each sample is a 1.08 MB read plus a reshape and a normalize, which is
+  # enough CPU work to stall a 163 ms GPU step on one thread.
+  num_workers: 4
+  lr: 1.5e-3
+  min_lr: 1.0e-6
+  warmup_epochs: 10        # same 6.7% of the schedule as UT-HAR's 20/300
+  weight_decay: 0.05
+  amp: bf16
+  grad_clip: 1.0
+  log_every: 50
+  ckpt_every: 25           # ep25..150, six checkpoints as on UT-HAR
+  limit_batches: null

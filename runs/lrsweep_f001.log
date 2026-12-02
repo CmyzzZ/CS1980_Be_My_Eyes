@@ -1,0 +1,55 @@
+19 runs at 0.01 labels (55 samples, 1 per class), seed 0, study schedule
+0 already in results/xrf55_lr_sweep_f001.csv, 19 to go
+predicted 56 min from measured 1%-label run times
+
+  linear_probe  lr 0.001    ok    0.5 min
+  linear_probe  lr 0.003    ok    0.4 min
+  linear_probe  lr 0.01     ok    0.4 min
+  linear_probe  lr 0.03     ok    0.4 min
+  linear_probe  lr 0.1      ok    0.4 min
+  linear_probe  lr 0.3      ok    0.4 min
+  linear_probe  lr 1        ok    0.4 min
+  finetune      lr 3e-05    ok    4.4 min
+  finetune      lr 0.0001   ok    4.7 min
+  finetune      lr 0.0003   ok    4.7 min
+  finetune      lr 0.001    ok    4.7 min
+  finetune      lr 0.003    ok    4.8 min
+  finetune      lr 0.01     ok    4.7 min
+  scratch       lr 3e-05    ok    4.7 min
+  scratch       lr 0.0001   ok    4.8 min
+  scratch       lr 0.0003   ok    4.7 min
+  scratch       lr 0.001    ok    4.7 min
+  scratch       lr 0.003    ok    4.7 min
+  scratch       lr 0.01     ok    4.8 min
+
+19/19 ok in 59.1 min
+
+protocol              lr   val_acc  test_acc   test_F1  best_ep/1500
+--------------------------------------------------------------------
+linear_probe       0.001      9.01      8.65      8.86            90  <-- picked
+linear_probe       0.003      8.84      8.60      8.84            60
+linear_probe        0.01      8.93      9.15      9.56           900
+linear_probe        0.03      8.93      9.12      9.50           285
+linear_probe         0.1      8.93      9.26      9.63           105
+linear_probe         0.3      8.93      9.34      9.80            60
+linear_probe           1      9.01      9.04      9.45            60
+
+finetune           3e-05      7.85      7.99      7.94           270
+finetune          0.0001      8.02      7.85      7.97           300
+finetune          0.0003      7.93      7.96      8.09           135
+finetune           0.001      8.35      8.26      8.52           630
+finetune           0.003      8.84      8.51      8.83           165
+finetune            0.01      9.26      9.12      9.21           180  <-- picked
+
+scratch            3e-05      8.84      8.40      8.77           690
+scratch           0.0001      9.26      8.37      8.75           330
+scratch           0.0003      9.17      8.93      9.32          1215
+scratch            0.001      9.59      9.37      9.54           165
+scratch            0.003      9.83      9.37      9.43           210  <-- picked
+scratch             0.01      9.42      9.01      9.11           240
+
+1%-label optimum: finetune 0.01, scratch 0.003   (the study used 0.003 for both)
+each at its own optimum, one seed: finetune - scratch = -0.25 acc, -0.22 macro-F1
+  (the study's 3-seed figure at a shared 0.003 was -0.05 +- 0.60 acc, -0.03 +- 0.43 macro-F1)
+  One seed per rate locates the optimum; it does not settle the comparison.
+  If these optima differ from 0.003, rerun those two cells with 3 seeds before concluding.

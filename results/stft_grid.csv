@@ -1,0 +1,2 @@
+timestamp,run_name,dataset,protocol,encoder,encoder_source,checkpoint,label_fraction,n_train,seed,epochs,total_steps,lr,best_epoch,val_acc,test_acc,test_macro_f1,test_balanced_acc,train_time_s,params_M,device
+2026-10-28T20:12:51+00:00,stft_A,ut_har,scratch,base,random_init,,1.0,3977,0,100,3200,0.001,36,92.74,90.8,86.05,85.96,1419.6,2.707,cuda

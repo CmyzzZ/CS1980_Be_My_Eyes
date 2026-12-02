@@ -1,0 +1,136 @@
+repo   : E:\CS1980\code
+python : C:\Users\cmy20\miniconda\python.exe
+pretrain : 150/150 epochs   checkpoint: True
+sweep    : 17/17 runs
+study    : 3/45 runs
+
+########## PRETRAIN skipped (150 epochs on disk)  2026-11-05 19:34:15
+
+########## SWEEP skipped (17 runs on disk)  2026-11-05 19:34:15
+
+########## LABEL-EFFICIENCY STUDY  2026-11-05 19:34:15
+  $ scripts/study_xrf55_labels.py --checkpoint runs/xrf55_jepa_base/ckpt_last.pt --lrs-from-sweep
+rates taken from results/xrf55_lr_sweep.csv (selected on val_acc)
+45 runs planned, 3 already in results/xrf55_label_efficiency.csv, 42 to go
+rates: probe 0.03  finetune 0.003  scratch 0.003
+measured costs on disk: sc/0.01:4m
+deadline 09:00 (13.43 h from now); a run starts only if it is predicted to finish by then
+
+  linear_probe  frac 0.01   seed 1  ok    0.4 min
+  finetune      frac 0.01   seed 1  ok    4.3 min
+  scratch       frac 0.01   seed 1  ok    4.5 min
+  linear_probe  frac 0.01   seed 2  ok    0.4 min
+  finetune      frac 0.01   seed 2  ok    4.5 min
+  scratch       frac 0.01   seed 2  ok    4.5 min
+  linear_probe  frac 0.05   seed 0  ok    0.4 min
+  finetune      frac 0.05   seed 0  ok    5.9 min
+  scratch       frac 0.05   seed 0  ok    6.0 min
+  linear_probe  frac 0.05   seed 1  ok    0.4 min
+  finetune      frac 0.05   seed 1  ok    6.0 min
+  scratch       frac 0.05   seed 1  ok    6.1 min
+  linear_probe  frac 0.05   seed 2  ok    0.4 min
+  finetune      frac 0.05   seed 2  ok    6.6 min
+  scratch       frac 0.05   seed 2  ok    7.1 min
+  linear_probe  frac 0.1    seed 0  ok    0.7 min
+  finetune      frac 0.1    seed 0  ok    7.0 min
+  scratch       frac 0.1    seed 0  ok    7.1 min
+  linear_probe  frac 0.1    seed 1  ok    0.6 min
+  finetune      frac 0.1    seed 1  ok    6.6 min
+  scratch       frac 0.1    seed 1  ok    6.5 min
+  linear_probe  frac 0.1    seed 2  ok    0.6 min
+  finetune      frac 0.1    seed 2  ok    6.6 min
+  scratch       frac 0.1    seed 2  ok    7.1 min
+  linear_probe  frac 0.25   seed 0  ok    0.7 min
+  finetune      frac 0.25   seed 0  ok    5.8 min
+  scratch       frac 0.25   seed 0  ok    5.9 min
+  linear_probe  frac 0.25   seed 1  ok    0.7 min
+  finetune      frac 0.25   seed 1  ok    5.8 min
+  scratch       frac 0.25   seed 1  ok    5.9 min
+  linear_probe  frac 0.25   seed 2  ok    0.7 min
+  finetune      frac 0.25   seed 2  ok    5.5 min
+  scratch       frac 0.25   seed 2  ok    5.5 min
+  linear_probe  frac 1      seed 0  ok    0.7 min
+  finetune      frac 1      seed 0  ok   12.0 min
+  scratch       frac 1      seed 0  ok   12.2 min
+  linear_probe  frac 1      seed 1  ok    0.8 min
+  finetune      frac 1      seed 1  ok   12.1 min
+  scratch       frac 1      seed 1  ok   11.9 min
+  linear_probe  frac 1      seed 2  ok    0.8 min
+  finetune      frac 1      seed 2  ok   12.1 min
+  scratch       frac 1      seed 2  ok   12.2 min
+
+42/42 ok, 0 failed, 0 skipped on the deadline, in 211.6 min
+
+macro-F1 (%), mean of available seeds
+ fraction  n_train per class   linear  finetune   random  ft - rand
+-------------------------------------------------------------------
+     0.01       55       1.0     9.71     9.26     9.29      -0.03
+     0.05      385       7.0    29.22    31.20    30.68      +0.52
+      0.1      715      13.0    37.02    45.04    44.61      +0.44
+     0.25     1815      33.0    46.86    67.57    63.54      +4.03
+        1     7260     132.0    57.53    87.91    85.95      +1.96
+
+paired finetune - random init, per seed (macro-F1)
+  frac 0.01   mean  -0.03   s0: -0.33  s1: -0.21  s2: +0.46
+  frac 0.05   mean  +0.52   s0: +1.52  s1: -0.57  s2: +0.60
+  frac 0.1    mean  +0.44   s0: +0.23  s1: +0.71  s2: +0.37
+  frac 0.25   mean  +4.03   s0: +1.51  s1: +4.39  s2: +6.20
+  frac 1      mean  +1.96   s0: +2.22  s1: +2.20  s2: +1.46
+
+  positive in 12/15 paired comparisons
+  exit 0
+study wrote 42 new row(s)
+
+########## SUMMARIES  2026-11-05 23:05:49
+  $ scripts/sweep_xrf55_lr.py --summary-only
+
+protocol              lr   val_acc  test_macroF1
+------------------------------------------------
+linear_probe       0.001     24.05         21.01
+linear_probe       0.003     37.60         35.08
+linear_probe        0.01     51.82         48.54
+linear_probe        0.03     59.42         54.68  <-- picked
+linear_probe         0.1     59.42         55.68
+linear_probe         0.3     57.11         53.11
+linear_probe           1     52.73         49.83
+
+finetune          0.0001     53.39         47.28
+finetune          0.0003     84.79         77.40
+finetune           0.001     90.50         84.80
+finetune           0.003     91.40         85.95  <-- picked
+finetune            0.01     91.24         86.35
+
+scratch           0.0001     45.04         40.69
+scratch           0.0003     80.74         74.82
+scratch            0.001     88.60         81.62
+scratch            0.003     89.01         83.23  <-- picked
+scratch             0.01     88.76         83.41
+
+paste into the study:
+  --set eval.lr_finetune=0.003 eval.lr_linear_probe=0.03 eval.lr_scratch=0.003
+  exit 0
+  $ scripts/study_xrf55_labels.py --summary-only
+
+macro-F1 (%), mean of available seeds
+ fraction  n_train per class   linear  finetune   random  ft - rand
+-------------------------------------------------------------------
+     0.01       55       1.0     9.71     9.26     9.29      -0.03
+     0.05      385       7.0    29.22    31.20    30.68      +0.52
+      0.1      715      13.0    37.02    45.04    44.61      +0.44
+     0.25     1815      33.0    46.86    67.57    63.54      +4.03
+        1     7260     132.0    57.53    87.91    85.95      +1.96
+
+paired finetune - random init, per seed (macro-F1)
+  frac 0.01   mean  -0.03   s0: -0.33  s1: -0.21  s2: +0.46
+  frac 0.05   mean  +0.52   s0: +1.52  s1: -0.57  s2: +0.60
+  frac 0.1    mean  +0.44   s0: +0.23  s1: +0.71  s2: +0.37
+  frac 0.25   mean  +4.03   s0: +1.51  s1: +4.39  s2: +6.20
+  frac 1      mean  +1.96   s0: +2.22  s1: +2.20  s2: +1.46
+
+  positive in 12/15 paired comparisons
+  exit 0
+
+########## ALL DONE in 3.53 h  2026-11-05 23:05:49
+pretrain : 150/150 epochs   checkpoint: True
+sweep    : 17/17 runs
+study    : 45/45 runs
